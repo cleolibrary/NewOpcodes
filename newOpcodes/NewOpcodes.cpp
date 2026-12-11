@@ -26,6 +26,22 @@
 tNewOpcodesStdParams NewOpcodes::stdParams;
 unsigned int NewOpcodes::m_nCurrentCoronaId;
 
+static const unsigned int SHARED_VERTEX_ARRAY = 1;
+
+RwD3D9Vertex *NewOpcodes::GetVertexArray(unsigned int pVerts)
+{
+	if(pVerts == SHARED_VERTEX_ARRAY)
+		return reinterpret_cast<RwD3D9Vertex *>(stdParams.m_aVerts);
+	return pVerts ? reinterpret_cast<RwD3D9Vertex *>(pVerts) : nullptr;
+}
+
+unsigned int NewOpcodes::GetVertexArrayCapacity(unsigned int pVerts)
+{
+	if(pVerts == SHARED_VERTEX_ARRAY)
+		return MAX_NO_VERTICES;
+	return pVerts ? UINT_MAX : 0;
+}
+
 bool NewOpcodes::Initialise()
 {
 	for(int i = 0; i < TOTAL_NUM_OPCODES; i++)
@@ -35,7 +51,8 @@ bool NewOpcodes::Initialise()
 	}
 	plugin::Events::initScriptsEvent += ReInitialise;
 	plugin::Events::shutdownRwEvent += Shutdown;
-	plugin::Events::drawingEvent += DefaultDraw;
+	plugin::Events::drawingEvent += Draw2DStuff;
+	plugin::Events::renderEffectsEvent += Draw3DStuff;
 	plugin::Events::processScriptsEvent += ProcessScripts;
 	return true;
 }
@@ -57,11 +74,18 @@ void NewOpcodes::Shutdown()
 	txdManager.CleanAll();
 }
 
-void NewOpcodes::DefaultDraw()
+void NewOpcodes::Draw2DStuff()
 {
 	shapeDrawer.DrawShapes();
 	textDrawer.DrawPrints();
 	spriteDrawer.DrawSprites();
+}
+
+void NewOpcodes::Draw3DStuff()
+{
+	plugin::CallDynGlobal(0x6C4650); // CHeli::Pre_SearchLightCone
+	spotlightDrawer.Draw3DSpotLights();
+	plugin::CallDynGlobal(0x6C46E0); // CHeli::Post_SearchLightCone
 }
 
 void NewOpcodes::ProcessScripts()

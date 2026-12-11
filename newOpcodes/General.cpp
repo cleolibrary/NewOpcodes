@@ -582,7 +582,10 @@ OpcodeResult WINAPI General::AddSpotLight(CScriptThread* thread)
 		params >> spotlightDrawer.m_aSpotLights[spotlightDrawer.m_dwNumSpotLightsThisFrame].m_nFlag1;
 		params >> spotlightDrawer.m_aSpotLights[spotlightDrawer.m_dwNumSpotLightsThisFrame].m_nFlag2;
 		spotlightDrawer.m_dwNumSpotLightsThisFrame++;
+		params << orTrue;
 	}
+	else
+		params << orFalse;
 	return OR_CONTINUE;
 }
 
@@ -699,9 +702,19 @@ OpcodeResult WINAPI General::GetGameVolume(CScriptThread* thread)
 	unsigned int type;
 	params >> type;
 	if(!params.IsOptionalParam())
-		params << (type? (float)FrontEndMenuManager.m_nPrefsSfxVolume : FrontEndMenuManager.m_nPrefsSfxVolume);
+	{
+		if(type)
+			params << (float)FrontEndMenuManager.m_nPrefsSfxVolume;
+		else
+			params << (unsigned int)FrontEndMenuManager.m_nPrefsSfxVolume;
+	}
 	if(!params.IsOptionalParam())
-		params << (type? (float)FrontEndMenuManager.m_nPrefsMusicVolume : FrontEndMenuManager.m_nPrefsMusicVolume);
+	{
+		if(type)
+			params << (float)FrontEndMenuManager.m_nPrefsMusicVolume;
+		else
+			params << (unsigned int)FrontEndMenuManager.m_nPrefsMusicVolume;
+	}
 	return OR_CONTINUE;
 }
 
@@ -714,8 +727,18 @@ OpcodeResult WINAPI General::GetScreenWidthHeight(CScriptThread* thread)
 	unsigned int type;
 	params >> type;
 	if(!params.IsOptionalParam())
-		params << (type? (float)RsGlobal.maximumWidth : RsGlobal.maximumWidth);
+	{
+		if(type)
+			params << (float)RsGlobal.maximumWidth;
+		else
+			params << (unsigned int)RsGlobal.maximumWidth;
+	}
 	if(!params.IsOptionalParam())
-		params << (type? (float)RsGlobal.maximumHeight : RsGlobal.maximumHeight);
+	{
+		if(type)
+			params << (float)RsGlobal.maximumHeight;
+		else
+			params << (unsigned int)RsGlobal.maximumHeight;
+	}
 	return OR_CONTINUE;
 }

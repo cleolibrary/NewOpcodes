@@ -9,7 +9,10 @@ OpcodeResult WINAPI Sprite::DrawSprite(CScriptThread* thread)
 	OpcodeParams params(thread, 10);
 	CRect rect; CRGBA color; float angle; unsigned int texture;
 	params >> texture >> rect.left >> rect.top >> rect.right >> rect.bottom >> color >> angle;
-	spriteDrawer.DrawSpriteThisFrame((RwTexture *)texture, rect, color, color, color, color, angle);
+	if(spriteDrawer.DrawSpriteThisFrame((RwTexture *)texture, rect, color, color, color, color, angle))
+		params << orTrue;
+	else
+		params << orFalse;
     return OR_CONTINUE;
 }
 
@@ -22,6 +25,9 @@ OpcodeResult WINAPI Sprite::DrawSpriteWithGradient(CScriptThread* thread)
 	CRect rect; CRGBA color[4]; float angle; unsigned int texture;
 	params >> texture >> rect.left >> rect.top >> rect.right >> rect.bottom >> color[0] >> color[1] >> color[2] >>
 		color[3] >> angle;
-	spriteDrawer.DrawSpriteThisFrame((RwTexture *)texture, rect, color[0], color[1], color[2], color[3], angle);
+	if(spriteDrawer.DrawSpriteThisFrame((RwTexture *)texture, rect, color[0], color[1], color[2], color[3], angle))
+		params << orTrue;
+	else
+		params << orFalse;
     return OR_CONTINUE;
 }

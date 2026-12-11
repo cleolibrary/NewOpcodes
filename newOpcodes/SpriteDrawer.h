@@ -23,7 +23,7 @@ class SpriteDrawer
 public:
 	unsigned int m_numSpritesThisFrame;
 	SpriteDrawer();
-	void DrawSpriteThisFrame(RwTexture *texture, CRect const& rect, CRGBA const& color1, CRGBA const& color2, 
+	bool DrawSpriteThisFrame(RwTexture *texture, CRect const& rect, CRGBA const& color1, CRGBA const& color2, 
 		CRGBA const& color3, CRGBA const& color4, float angle);
 	void DrawSprites();
 	void Reset();

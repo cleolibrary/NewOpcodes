@@ -22,7 +22,7 @@ class ShapeDrawer
 	NOShape m_shapes[MAX_NO_SHAPES];
 public:
 	unsigned int m_nNumShapesThisFrame;
-	bool DrawShapeThisFrame(unsigned char primType, unsigned char numVertices,
+	bool DrawShapeThisFrame(unsigned char primType, unsigned int numVertices,
 		unsigned char alphaEnable, unsigned char blendSrc, unsigned char dlendDst, RwTexture *texture,
 		RwD3D9Vertex *vertices);
 	void DrawShapes();

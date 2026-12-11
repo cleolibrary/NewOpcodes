@@ -27,6 +27,9 @@ public:
 	static bool Initialise();
 	static void ReInitialise();
 	static void Shutdown();
-	static void DefaultDraw();
+	static void Draw2DStuff();
+	static void Draw3DStuff();
     static void ProcessScripts();
+	static RwD3D9Vertex *GetVertexArray(unsigned int pVerts);
+	static unsigned int GetVertexArrayCapacity(unsigned int pVerts);
 };

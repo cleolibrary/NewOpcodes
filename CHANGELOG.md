@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## v2.6.0
+
+- Changed `0D41 SETUP_SHAPE_VERTEX` and `0D45 ROTATE_SHAPE_VERTICES` to use the shared vertex array when pVerts = 1
+- Changed `0D5B DRAW_SPOTLIGHT`, `0D65 PRINT_TEMPORARY_TEXT`, `0D66 PRINT_TEMPORARY_TEXT_EX`, `0D7E DRAW_2D_SPRITE` and `0D7F DRAW_2D_SPRITE_WITH_GRADIENT` to set the condition result to false when the queue is full
+- Changed `0D72 GET_GAME_VOLUME` and `0D73 GET_SCREEN_WIDTH_AND_HEIGHT` to return whole numbers instead of floats when the type is 0 (INT).
+- Changed `0D40`, `0D41` and `0D45` to return false instead of crashing the game or writing past the buffer on invalid vertex count
+- Fixed `0D41 SETUP_SHAPE_VERTEX` swapping red and blue color channels
+- Fixed `0D5B DRAW_SPOTLIGHT` drawing a spotlight only when there was another spotlight drawn by the game
+
 ## v2.5.1
 
 - Fixed a regression with the drawing opcodes (0D7E `draw_sprite_with_texture`, 0D7F, 0D40 `draw_shape`, 0D64/0D5B, etc.) rendering nothing

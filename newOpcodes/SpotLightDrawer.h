@@ -16,8 +16,7 @@ class SpotLightDrawer
 public:
 	SpotLight m_aSpotLights[MAX_NO_SPOTLIGHTS];
 	unsigned int m_dwNumSpotLightsThisFrame;
-	void Initialise();
-	static void DrawSpotLights();
+	static void Draw3DSpotLights();
 };
 
 extern SpotLightDrawer spotlightDrawer;
