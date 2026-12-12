@@ -59,9 +59,13 @@ OpcodeResult WINAPI Shape::SetShapeVertex(CScriptThread* thread)
 
 	// invalid arguments
 	if(!vertices || !capacity || vertex < 1 || (unsigned int)vertex > capacity)
+	{
+		params << orFalse;
 		return OR_CONTINUE;
+	}
 
 	shapeDrawer.SetupShapeVertex(&vertices[vertex - 1], posn, u, v, rhw, color);
+	params << orTrue;
 	return OR_CONTINUE;
 }
 
