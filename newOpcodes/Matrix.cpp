@@ -134,8 +134,8 @@ OpcodeResult WINAPI Matrix::Rotate(CScriptThread* thread)
 	return OR_CONTINUE;
 }
 
-// 0D09=2,copy_matrix %1d% to %2d%
-// 0D09: copy_matrix 0@ to 1@
+// 0D09=2,copy_matrix %1d% from %2d%
+// 0D09: copy_matrix 0@ from 1@
 // SCR: COPY_MATRIX
 OpcodeResult WINAPI Matrix::Copy(CScriptThread* thread)
 {
