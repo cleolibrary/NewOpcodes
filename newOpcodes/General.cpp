@@ -240,7 +240,7 @@ OpcodeResult WINAPI General::CirclesIntersection(CScriptThread* thread)
 	dx = x1 - x0;
 	dy = y1 - y0;
 	d = hypot(dx,dy);
-	if((d > (r0 + r1)) || (d < fabs(r0 - r1)))
+	if((d <= 0.0f) || (d > (r0 + r1)) || (d < fabs(r0 - r1)))
 		params << 0.0f << 0.0f << 0.0f << 0.0f << orFalse;
 	else
 	{

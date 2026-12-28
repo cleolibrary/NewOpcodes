@@ -1,5 +1,19 @@
 #include "Quat.h"
 
+static void SlerpShortestPath(CQuaternion &result, const CQuaternion &from, const CQuaternion &to, float t)
+{
+	CQuaternion end = to;
+	float dot = from.imag.x * end.imag.x + from.imag.y * end.imag.y + from.imag.z * end.imag.z + from.real * end.real;
+	if(dot < 0.0f)
+	{
+		end.imag.x = -end.imag.x;
+		end.imag.y = -end.imag.y;
+		end.imag.z = -end.imag.z;
+		end.real = -end.real;
+	}
+	result.Slerp(from, end, t);
+}
+
 // 0D17=2,convert_matrix %1d% to_quat %2d%
 // 0D17: convert_matrix 0@ to_quat 1@
 // SCR: SET_QUAT_FROM_MATRIX
@@ -58,7 +72,7 @@ OpcodeResult WINAPI Quat::Slerp(CScriptThread* thread)
 	OpcodeParams params(thread, 4);
 	CQuaternion *result, *from, *to; float t;
 	params >> result >> from >> to >> t;
-	result->Slerp(*from, *to, t);
+	SlerpShortestPath(*result, *from, *to, t);
     return OR_CONTINUE;
 }
 
