@@ -99,7 +99,6 @@
     <ClInclude Include="Version.h" />
     <ClInclude Include="Quat.h" />
     <ClInclude Include="Shape.h" />
-    <ClInclude Include="ScriptCompat.h" />
     <ClInclude Include="ShapeDrawer.h" />
     <ClInclude Include="SpotLightDrawer.h" />
     <ClInclude Include="Sprite.h" />
@@ -126,7 +125,6 @@
     <ClCompile Include="NewOpcodes.cpp" />
     <ClCompile Include="Quat.cpp" />
     <ClCompile Include="Shape.cpp" />
-    <ClCompile Include="ScriptCompat.cpp" />
     <ClCompile Include="ShapeDrawer.cpp" />
     <ClCompile Include="SpotLightDrawer.cpp" />
     <ClCompile Include="Sprite.cpp" />

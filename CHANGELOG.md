@@ -11,10 +11,6 @@
 - Fixed `0D1D INTERPOLATE_MATRIX` and `0D1E QUAT_SLERP` not using the shortest interpolation path
 - Fixed `0D51 DRAW_PERMANENT_SHADOW` incorrectly handling `time`, making permanent shadows expire after 1 ms
 
-**BREAKING CHANGES**
-
-- [CLEO 5 only] Changed `0D72 GET_GAME_VOLUME` and `0D73 GET_SCREEN_WIDTH_AND_HEIGHT` to return whole numbers instead of floats when the type is 0 (INT). To keep the old behavior, rename the script to .cs4.
-
 ## v2.5.1
 
 - Fixed a regression with the drawing opcodes (0D7E `draw_sprite_with_texture`, 0D7F, 0D40 `draw_shape`, 0D64/0D5B, etc.) rendering nothing

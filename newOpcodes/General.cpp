@@ -1,6 +1,5 @@
 #include "General.h"
 #include "NewOpcodes.h"
-#include "ScriptCompat.h"
 #include "SpotLightDrawer.h"
 #include "game_sa\common.h"
 #include "game_sa\CClumpModelInfo.h"
@@ -702,21 +701,10 @@ OpcodeResult WINAPI General::GetGameVolume(CScriptThread* thread)
 	OpcodeParams params(thread, 3);
 	unsigned int type;
 	params >> type;
-	bool useFloat = type || ScriptCompat::IsLegacyScript(thread);
 	if(!params.IsOptionalParam())
-	{
-		if(useFloat)
-			params << (float)FrontEndMenuManager.m_nPrefsSfxVolume;
-		else
-			params << (unsigned int)FrontEndMenuManager.m_nPrefsSfxVolume;
-	}
+		params << (type? (float)FrontEndMenuManager.m_nPrefsSfxVolume : FrontEndMenuManager.m_nPrefsSfxVolume);
 	if(!params.IsOptionalParam())
-	{
-		if(useFloat)
-			params << (float)FrontEndMenuManager.m_nPrefsMusicVolume;
-		else
-			params << (unsigned int)FrontEndMenuManager.m_nPrefsMusicVolume;
-	}
+		params << (type? (float)FrontEndMenuManager.m_nPrefsMusicVolume : FrontEndMenuManager.m_nPrefsMusicVolume);
 	return OR_CONTINUE;
 }
 
@@ -728,20 +716,9 @@ OpcodeResult WINAPI General::GetScreenWidthHeight(CScriptThread* thread)
 	OpcodeParams params(thread, 3);
 	unsigned int type;
 	params >> type;
-	bool useFloat = type || ScriptCompat::IsLegacyScript(thread);
 	if(!params.IsOptionalParam())
-	{
-		if(useFloat)
-			params << (float)RsGlobal.maximumWidth;
-		else
-			params << (unsigned int)RsGlobal.maximumWidth;
-	}
+		params << (type? (float)RsGlobal.maximumWidth : RsGlobal.maximumWidth);
 	if(!params.IsOptionalParam())
-	{
-		if(useFloat)
-			params << (float)RsGlobal.maximumHeight;
-		else
-			params << (unsigned int)RsGlobal.maximumHeight;
-	}
+		params << (type? (float)RsGlobal.maximumHeight : RsGlobal.maximumHeight);
 	return OR_CONTINUE;
 }
