@@ -57,6 +57,9 @@
     <ClInclude Include="Colpoint.h">
       <Filter>Заголовочные файлы\Опкоды</Filter>
     </ClInclude>
+    <ClInclude Include="ScriptCompat.h">
+      <Filter>Заголовочные файлы</Filter>
+    </ClInclude>
     <ClInclude Include="ShapeDrawer.h">
       <Filter>Заголовочные файлы</Filter>
     </ClInclude>
@@ -135,6 +138,9 @@
       <Filter>Файлы исходного кода\Опкоды</Filter>
     </ClCompile>
     <ClCompile Include="TextureManager.cpp">
+      <Filter>Файлы исходного кода</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptCompat.cpp">
       <Filter>Файлы исходного кода</Filter>
     </ClCompile>
     <ClCompile Include="ShapeDrawer.cpp">
