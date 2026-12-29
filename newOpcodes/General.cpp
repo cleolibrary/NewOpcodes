@@ -397,7 +397,7 @@ OpcodeResult WINAPI General::AddPermanentShadow(CScriptThread* thread)
 		}
 	}
 	CShadows::AddPermanentShadow(type, (RwTexture *)texture, &posn, x1, y1, x2, y2, intensity, red, green, blue, distance,
-		1.0f, time);
+		time, 1.0f);
 	return OR_CONTINUE;
 }
 

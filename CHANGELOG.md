@@ -8,8 +8,9 @@
 - Changed `0D40`, `0D41` and `0D45` to return false instead of crashing the game or writing past the buffer on invalid vertex count
 - Fixed `0D41 SETUP_SHAPE_VERTEX` swapping red and blue color channels
 - Fixed `0D5B DRAW_SPOTLIGHT` drawing a spotlight only when there was another spotlight drawn by the game
-- Fixed `0D3F FIND_INTERSECTION_BETWEEN_CIRCLES` dividing by zero and returning invalid points when the circles share the same center
+- Fixed `0D3F FIND_INTERSECTION_BETWEEN_CIRCLES` incorrectly handling circles with the same center
 - Fixed `0D1D INTERPOLATE_MATRIX` and `0D1E QUAT_SLERP` not using the shortest interpolation path
+- Fixed `0D51 DRAW_PERMANENT_SHADOW` incorrectly handling `time`, making permanent shadows expire after 1 ms
 
 ## v2.5.1
 
