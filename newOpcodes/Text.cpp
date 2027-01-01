@@ -35,7 +35,10 @@ OpcodeResult WINAPI Text::Print(CScriptThread* thread)
 		textDrawer.m_aPrints[textDrawer.m_dwNumPrintsThisFrame].m_BackColor.b = 0;
 		textDrawer.m_aPrints[textDrawer.m_dwNumPrintsThisFrame].m_BackColor.a = 0;
 		textDrawer.m_dwNumPrintsThisFrame++;
+		params << orTrue;
 	}
+	else
+		params << orFalse;
 	return OR_CONTINUE;
 }
 
@@ -75,6 +78,9 @@ OpcodeResult WINAPI Text::PrintEx(CScriptThread* thread)
 		params >> textDrawer.m_aPrints[textDrawer.m_dwNumPrintsThisFrame].m_BackColor.b;
 		params >> textDrawer.m_aPrints[textDrawer.m_dwNumPrintsThisFrame].m_BackColor.a;
 		textDrawer.m_dwNumPrintsThisFrame++;
+		params << orTrue;
 	}
+	else
+		params << orFalse;
 	return OR_CONTINUE;
 }

@@ -5,6 +5,20 @@
 #include "game_sa\CGeneral.h"
 #include "game_sa\common.h"
 
+static void SlerpShortestPath(CQuaternion &result, const CQuaternion &from, const CQuaternion &to, float t)
+{
+	CQuaternion end = to;
+	float dot = from.imag.x * end.imag.x + from.imag.y * end.imag.y + from.imag.z * end.imag.z + from.real * end.real;
+	if(dot < 0.0f)
+	{
+		end.imag.x = -end.imag.x;
+		end.imag.y = -end.imag.y;
+		end.imag.z = -end.imag.z;
+		end.real = -end.real;
+	}
+	result.Slerp(from, end, t);
+}
+
 // 0D00=3,matrix %3d% = matrix %1d% * matrix %2d%
 // 0D00: matrix 0@ = matrix 0@ * matrix 1@
 // SCR: MULTIPLY_MATRICES
@@ -134,8 +148,8 @@ OpcodeResult WINAPI Matrix::Rotate(CScriptThread* thread)
 	return OR_CONTINUE;
 }
 
-// 0D09=2,copy_matrix %1d% to %2d%
-// 0D09: copy_matrix 0@ to 1@
+// 0D09=2,copy_matrix %1d% from %2d%
+// 0D09: copy_matrix 0@ from 1@
 // SCR: COPY_MATRIX
 OpcodeResult WINAPI Matrix::Copy(CScriptThread* thread)
 {
@@ -217,7 +231,7 @@ OpcodeResult WINAPI Matrix::Slerp(CScriptThread* thread)
 	params >> out >> matrix1 >> matrix2 >> t;
 	quat1.Set(*reinterpret_cast<RwMatrix *>(matrix1));
 	quat2.Set(*reinterpret_cast<RwMatrix *>(matrix2));
-	quat.Slerp(quat1, quat2, t);
+	SlerpShortestPath(quat, quat1, quat2, t);
 	out->SetRotate(quat);
 	return OR_CONTINUE;
 }

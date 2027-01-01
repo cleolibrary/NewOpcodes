@@ -10,9 +10,21 @@
 OpcodeResult WINAPI Shape::DrawShape(CScriptThread* thread)
 {
 	OpcodeParams params(thread, 8);
-	unsigned int type, texture, numVerts, pVerts, vertexAlpha, srcBlend, dstBlend, unused;
+	int numVerts;
+	unsigned int type, texture, pVerts, vertexAlpha, srcBlend, dstBlend, unused;
 	params >> type >> texture >> numVerts >> pVerts >> vertexAlpha >> srcBlend >> dstBlend >> unused;
-	if(shapeDrawer.DrawShapeThisFrame(type, numVerts, vertexAlpha, srcBlend, dstBlend, (RwTexture *)texture, (RwD3D9Vertex *)pVerts))
+	
+	RwD3D9Vertex *vertices = NewOpcodes::GetVertexArray(pVerts);
+	unsigned int capacity = NewOpcodes::GetVertexArrayCapacity(pVerts);
+	
+	// invalid arguments
+	if(!vertices || !capacity || numVerts < 1 || (unsigned int)numVerts > capacity)
+	{
+		params << orFalse;
+		return OR_CONTINUE;
+	}
+
+	if(shapeDrawer.DrawShapeThisFrame(type, (unsigned int)numVerts, vertexAlpha, srcBlend, dstBlend, (RwTexture *)texture, vertices))
 		params << orTrue;
 	else
 		params << orFalse;
@@ -25,11 +37,13 @@ OpcodeResult WINAPI Shape::DrawShape(CScriptThread* thread)
 OpcodeResult WINAPI Shape::SetShapeVertex(CScriptThread* thread)
 {
 	OpcodeParams params(thread, 14);
-	unsigned int pVerts, vertex, r, g, b, a, invX, invY;
+	unsigned int pVerts, r, g, b, a, invX, invY;
+	int vertex;
 	RwV3d posn;
 	float rhw, u, v;
 	params >> pVerts >> vertex >> posn >> rhw >> r >> g >> b >> a >> u >> v >> invX >> invY;
-	CRGBA color(b, g, r, a);
+	CRGBA color(r, g, b, a);
+
 	if(invX)
 	{
 		posn.x = (float)RsGlobal.maximumWidth - posn.x;
@@ -40,24 +54,47 @@ OpcodeResult WINAPI Shape::SetShapeVertex(CScriptThread* thread)
 		posn.y = (float)RsGlobal.maximumHeight - posn.y;
 		v = 1.0f - v;
 	}
-	shapeDrawer.SetupShapeVertex(pVerts == 1 ? (RwD3D9Vertex *)(pVerts + (vertex - 1) * sizeof(RwD3D9Vertex)) :
-		&NewOpcodes::stdParams.m_aVerts[vertex - 1], posn, u, v, rhw, color);
+	
+	RwD3D9Vertex *vertices = NewOpcodes::GetVertexArray(pVerts);
+	unsigned int capacity = NewOpcodes::GetVertexArrayCapacity(pVerts);
+
+	// invalid arguments
+	if(!vertices || !capacity || vertex < 1 || (unsigned int)vertex > capacity)
+	{
+		params << orFalse;
+		return OR_CONTINUE;
+	}
+
+	shapeDrawer.SetupShapeVertex(&vertices[vertex - 1], posn, u, v, rhw, color);
+	params << orTrue;
 	return OR_CONTINUE;
 }
 
-// 0D45=5,rotate_2d_vertices_shape %1d% num_verts %2d% aroundXY %3d% %4d% angle %5d%
-// 0D45: rotate_2d_vertices_shape 0@ num_verts 4 aroundXY 1@ 2@ angle 90.0
+// 0D45=5,rotate_2d_vertices_shape %1d% numVerts %2d% aroundXY %3d% %4d% angle %5d%
+// 0D45: rotate_2d_vertices_shape 0@ numVerts 4 aroundXY 1@ 2@ angle 90.0
 // SCR: ROTATE_SHAPE_VERTICES
 OpcodeResult WINAPI Shape::RotateShapeVertices(CScriptThread* thread)
 {
 	OpcodeParams params(thread, 5);
-	float x, y, xc, yc, a, _sin, _cos; unsigned int vertices, numVerts;
+	float x, y, xc, yc, a, _sin, _cos;
+	unsigned int vertices;
+	int numVerts;
 	params >> vertices >> numVerts >> xc >> yc >> a;
 	a /= 57.2957795f;
-	RwD3D9Vertex *rwVerts = vertices == 1 ? &NewOpcodes::stdParams.m_aVerts[0] : (RwD3D9Vertex *)vertices;
+
+	RwD3D9Vertex *rwVerts = NewOpcodes::GetVertexArray(vertices);
+	unsigned int capacity = NewOpcodes::GetVertexArrayCapacity(vertices);
+
+	// invalid arguments
+	if(!rwVerts || !capacity || numVerts < 1 || (unsigned int)numVerts > capacity)
+	{
+		params << orFalse;
+		return OR_CONTINUE;
+	}
+	
 	_sin = sin(a);
 	_cos = cos(a);
-	while(numVerts)
+	while(numVerts > 0)
 	{
 		x = rwVerts->x;
 		y = rwVerts->y;
@@ -66,5 +103,6 @@ OpcodeResult WINAPI Shape::RotateShapeVertices(CScriptThread* thread)
 		rwVerts++;
 		numVerts--;
 	}
+	params << orTrue;
 	return OR_CONTINUE;
 }

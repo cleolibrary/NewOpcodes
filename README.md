@@ -1,6 +1,6 @@
 # NewOpcodes
 
-[![Build](https://github.com/cleolibrary/NewOpcodes/actions/workflows/release.yml/badge.svg)](https://github.com/cleolibrary/NewOpcodes/actions/workflows/release.yml)
+[![Discord](https://img.shields.io/discord/911487285990674473?style=for-the-badge)](https://cleo.li/discord)
 
 A CLEO plugin by [DK22Pac](https://github.com/DK22Pac) that adds new opcodes for GTA San Andreas. Preserved and maintained with permission from the original author.
 

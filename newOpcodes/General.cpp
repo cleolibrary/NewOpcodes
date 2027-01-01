@@ -240,7 +240,7 @@ OpcodeResult WINAPI General::CirclesIntersection(CScriptThread* thread)
 	dx = x1 - x0;
 	dy = y1 - y0;
 	d = hypot(dx,dy);
-	if((d > (r0 + r1)) || (d < fabs(r0 - r1)))
+	if((d <= 0.0f) || (d > (r0 + r1)) || (d < fabs(r0 - r1)))
 		params << 0.0f << 0.0f << 0.0f << 0.0f << orFalse;
 	else
 	{
@@ -397,7 +397,7 @@ OpcodeResult WINAPI General::AddPermanentShadow(CScriptThread* thread)
 		}
 	}
 	CShadows::AddPermanentShadow(type, (RwTexture *)texture, &posn, x1, y1, x2, y2, intensity, red, green, blue, distance,
-		1.0f, time);
+		time, 1.0f);
 	return OR_CONTINUE;
 }
 
@@ -582,7 +582,10 @@ OpcodeResult WINAPI General::AddSpotLight(CScriptThread* thread)
 		params >> spotlightDrawer.m_aSpotLights[spotlightDrawer.m_dwNumSpotLightsThisFrame].m_nFlag1;
 		params >> spotlightDrawer.m_aSpotLights[spotlightDrawer.m_dwNumSpotLightsThisFrame].m_nFlag2;
 		spotlightDrawer.m_dwNumSpotLightsThisFrame++;
+		params << orTrue;
 	}
+	else
+		params << orFalse;
 	return OR_CONTINUE;
 }
 

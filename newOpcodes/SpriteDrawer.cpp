@@ -46,7 +46,7 @@ SpriteDrawer::SpriteDrawer()
 	m_numSpritesThisFrame = 0;
 }
 
-void SpriteDrawer::DrawSpriteThisFrame(RwTexture *texture, CRect const& rect, CRGBA const& color1, CRGBA const& color2, 
+bool SpriteDrawer::DrawSpriteThisFrame(RwTexture *texture, CRect const& rect, CRGBA const& color1, CRGBA const& color2, 
 									   CRGBA const& color3, CRGBA const& color4, float angle)
 {
 	if(m_numSpritesThisFrame < MAX_NO_SPRITES)
@@ -63,7 +63,9 @@ void SpriteDrawer::DrawSpriteThisFrame(RwTexture *texture, CRect const& rect, CR
 		m_sprites[m_numSpritesThisFrame].m_pTexture = texture;
 		m_sprites[m_numSpritesThisFrame].m_angle = angle / 57.2957795f;
 		m_numSpritesThisFrame++;
+		return true;
 	}
+	return false;
 }
 
 void SpriteDrawer::DrawSprites()
